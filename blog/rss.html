@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+    <head>
+        <meta charset="UTF-8">
+        <link rel='stylesheet' href='../assets/css/index.css'/>
+        <link rel='stylesheet' href='../assets/css/topnav.css'/>
+        <link rel='stylesheet' href='../assets/css/blogpost.css'/>
+    </head>
+
+    <body>
+        <div class='page-container'>
+            <div id="topnav">
+                <div id="topnav-name"><a href="/index.html">Álvaro Fernández</a></div>
+                <div id="topnav-entries">
+                    <div class="topnav-entry"><a href="/blog.html">Blog</a></div>
+                    <div class="topnav-entry"><a href="/projects.html">Projects</a></div>
+                    <a href="https://github.com/rbtms" target="_blank">
+                        <img src="/assets/img/github-mark-white.png" alt="GitHub" style="height:22px; width:auto;">
+                    </a>
+                </div>
+            </div>
+            
+
+            <div id='content'>
+                <h1 id="my-minimal-way-of-using-rss">My minimal way of using RSS</h1>
+<p>The other day I saw this <a
+href="https://dynomight.net/feed-readers/">article</a> on HN about why
+people don’t stick with using RSS. A lot of points he made resonated
+with me because I also tried using several solutions that felt too
+cumbersome or overwhelming for me to maintain my feeds, so I thought
+maybe it would be interesting for others to know what stuck.</p>
+<p>I consider myself a minimalist to a fault, and I understand that this
+approach probably will not work with power users who maintain thousands
+of feeds and keep a library of categorized articles. But that’s not me.
+I have maybe a small list of 20 or 30 feeds, mostly made of personal
+blogs.</p>
+<p>Luckily, RSS and Atom are very simple protocols, and the good thing
+about simple protocols is that you can easily build your own client.
+Those two in particular are old and very unlikely to change, so that’s
+what I did.</p>
+<p>When I use RSS, I want to:</p>
+<ul>
+<li>Know what has been written recently at a glance</li>
+<li>Be able to filter stuff in a basic way</li>
+<li>Not have to leave the terminal</li>
+<li>Be able to do all of this with a single short command</li>
+</ul>
+<p>I do not want:</p>
+<ul>
+<li>Notifications of any kind whatsoever</li>
+<li>The stressful feeling of having unread articles</li>
+<li>Unnecessary state, temporary files or clogging of my /home
+directory</li>
+<li>Programs being async when they have no need to</li>
+</ul>
+<p>Additionally:</p>
+<ul>
+<li>I want it to be simple enough so that I can maintain the client
+without AI. This is important because otherwise it becomes unfun to
+keep. Over time, it feels like it’s a tool developed by someone
+else.</li>
+</ul>
+<p>The way it looks is very simple:</p>
+<pre><code>December 26 2026
+-----------------
+
+[Site 1] Title 1
+[Site 2] Title 2
+...
+
+December 27 2026
+-----------------
+
+[Site 1] Title 1
+[Site 2] Title 2
+[Site 3] Title 3
+...
+
+user:path $ rss</code></pre>
+<p>Usage is very straightforward. Go to the terminal (win key + 2 on my
+KDE), type <code>rss</code> and I get a list of whatever people posted
+in the last two days (so that it doesn’t depend on when you use it). If
+I want to filter by keyword or site, I type
+<code>rss filter &lt;whatever&gt;</code>. For multiple days, I can type
+<code>rss --days &lt;days&gt;</code>, and that’s about it. Saved sites
+are stored in a file called ‘sites.txt’ with a list of newline-separated
+plaintext urls. Links use OSC 8 so they’re clickable on the
+terminal.</p>
+<p>On a side note, I do a similar thing with Hacker News.</p>
+<figure>
+<img src="/assets/img/rss/hn.png" alt="Hacker News" />
+<figcaption aria-hidden="true">Hacker News</figcaption>
+</figure>
+<p>As it is sort of bothersome to be typing them all the time, I have an
+alias to open multiple Konsole tabs with all the things I want to read
+in the morning. And after that I try not to until the next day or the
+evening.</p>
+<p>It might be just how my brain works, but I can’t stand libraries. I
+don’t like seeing unread things. I know I won’t read things I saved. I
+know I won’t read things from very long ago. I know I probably won’t use
+things that require more than two keyboard shortcuts as much as those
+which do, so I design my software to be as dumb as I am.</p>
+
+            </div>
+        </div>
+    </body>
+</html>
